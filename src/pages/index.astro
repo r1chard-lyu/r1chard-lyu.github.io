@@ -50,27 +50,22 @@ const talks = [
   {
     event: 'FOSDEM 2025',
     title: 'Latest Implementation of AMD SEV-SNP in OVMF',
-    url: 'https://archive.fosdem.org/2025/schedule/event/fosdem-2025-5493-latest-implementation-of-amd-sev-snp-in-ovmf/',
   },
   {
     event: 'CYBERSEC 2025',
     title: 'Exploring AMD SEV-SNP: Next-Generation Virtualized Memory Encryption and Security Protection',
-    url: 'https://pastevent.cybersec.ithome.com.tw/2025/session-page/3579',
   },
   {
     event: 'SUSE Labs Conference 2025',
     title: 'Decoding OVMF in Virtualization',
-    url: 'https://suselabs.konference.cz/agenda',
   },
   {
     event: 'COSCUP 2025',
     title: 'Exploring Firmware-Level Security in AMD SEV-SNP',
-    url: 'https://pretalx.coscup.org/coscup-2025/talk/L9ETMP/',
   },
   {
     event: 'COSCUP 2025',
     title: 'Breaking into the Open Source Firmware World: From the EDK II Community to the European Stage',
-    url: 'https://pretalx.coscup.org/coscup-2025/talk/WHX9FJ/',
   },
 ];
 
@@ -144,10 +139,7 @@ const skillGroups = [
     <h2>Talks</h2>
     <ul class="talks">
       {talks.map((talk) => (
-        <li>
-          <span class="event">{talk.event}</span>
-          <a href={talk.url} target="_blank" rel="noopener noreferrer">{talk.title}</a>
-        </li>
+        <li>{talk.title}, {talk.event}</li>
       ))}
     </ul>
   </section>
@@ -262,30 +254,18 @@ const skillGroups = [
   }
 
   .talks {
-    list-style: none;
+    list-style: disc;
     margin: 0;
-    padding: 0;
+    padding-left: 1.1rem;
+    color: var(--color-text-muted);
   }
 
   .talks li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.4rem;
   }
 
   .talks li:last-child {
     margin-bottom: 0;
-  }
-
-  .talks .event {
-    flex: none;
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    background: var(--color-bg-subtle);
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
   }
 
   .skill-group {
