@@ -3,58 +3,91 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const experience = [
   {
-    period: 'Jul 2024 – Present · Taipei, Taiwan (Remote)',
-    title: 'Linux System Software Engineer @ SUSE',
-    description:
-      'Work on Linux hardware and virtual machine enablement across UEFI firmware, firmware updates, Linux kernel development, Secure Boot, and confidential computing.',
+    period: 'Jul 2024 – Present',
+    title: 'Software Engineer',
+    org: 'SUSE',
+    location: 'Taipei, Taiwan',
+    bullets: [
+      'UEFI: Maintained and optimized EDKII OVMF in openSUSE/SLES, implementing Secure Boot support and reducing virtualization boot latency by ~23% to enhance security and system reliability for enterprise users.',
+      'Confidential Computing Enablement: Engineered AMD SEV-SNP and Intel TDX integration within virtualization environments, delivering robust secure isolation for multi-tenant workloads and collaborating with teams across Google Cloud, Azure, and AWS.',
+      'Linux Kernel: Maintained the EFI stub and TPM subsystem in SUSE while actively reviewing and backporting patches to the SUSE Linux kernel, ensuring enterprise-grade stability and security across SUSE distributions.',
+    ],
   },
   {
-    period: 'Mar 2023 – Present · Freelance',
-    title: 'Volunteer Staff @ Hacks In Taiwan Conference (HITCON)',
-    description:
-      'General Coordinator for HITCON Training 2023; Deputy General Coordinator for HITCON Enterprise 2024.',
-  },
-  {
-    period: 'Jul 2023 – Aug 2023 · Internship',
-    title: 'Software Security Engineer @ TSMC',
-    description: 'Worked on DevSecOps and software security.',
+    period: 'Jul 2023 – Aug 2023',
+    title: 'Software Security Engineer - Summer Intern',
+    org: 'TSMC',
+    location: 'Hsinchu, Taiwan',
+    bullets: [
+      'Automated Security Tool Development: Developed security testing tools to scan web services without security policies, achieving an impressive 99% success rate.',
+      'CI/CD Pipeline Optimization: Resolved 5+ CI/CD pipeline issues, boosting deployment efficiency and implementing automation for enhanced stability.',
+    ],
   },
 ];
 
 const education = [
   {
-    period: 'Sep 2022 – Jun 2024',
-    title: 'M.S., Computer Science (Cybersecurity) — National Chiao Tung University',
-    description:
-      'High Speed Network Lab, GPA 4.1/4.3. Published "Evolving ML-based intrusion detection: Cyber threat intelligence for dynamic model updates" in IEEE Transactions on Machine Learning in Communications and Networking. Program Coordinator for the CTF Training Program. Honor Student Award (Fall 2023) and Academic Achievement Award (Spring 2024). Invited speaker, NTHU Advanced UNIX Programming (Fall 2023).',
+    period: 'Jul 2022 – Jun 2024',
+    title: "Master's Degree Program of Cybersecurity in Computer Science",
+    org: 'National Yang Ming Chiao Tung University',
+    location: 'Hsinchu, Taiwan',
+    bullets: [
+      'Academic Achievement Award, Honor Student Award, GPA 4.1/4.3.',
+      'Research: "Evolving ML-based intrusion detection: Cyber threat intelligence for dynamic model updates," IEEE Transactions on Machine Learning in Communications and Networking.',
+    ],
   },
   {
-    period: 'Sep 2017 – Jun 2020',
-    title: 'B.S., Mathematics — Fu Jen Catholic University',
+    period: 'Sep 2016 – Jun 2020',
+    title: "Bachelor's Degree in Mathematics",
+    org: 'Fu Jen Catholic University',
+    location: 'New Taipei, Taiwan',
+    bullets: ['Academic Achievement Award.'],
   },
 ];
 
-const skills = [
-  'C',
-  'C++',
-  'Linux Kernel',
-  'UEFI / edk2',
-  'Secure Boot',
-  'DevSecOps',
-  'Project Management',
-  'Machine Learning',
+const activities = [
+  {
+    title: 'Technical Speaker',
+    description:
+      'Presented at FOSDEM 2025, SUSE Labs Conference 2025, CYBERSEC 2025, COSCUP 2025, and NTHU Advanced UNIX Programming Fall 2023, delivering technical talks on open source firmware, AMD SEV-SNP security, virtualized memory encryption, and Unix security, educating 300+ attendees.',
+  },
+  {
+    title: 'Competition',
+    description:
+      'Participated in the DEFCON CTF 2023, securing 3rd place among 1,828 participants with the TWN48 team.',
+  },
+  {
+    title: 'Community Leadership',
+    description:
+      'Led and coordinated technical programs including HITCON Enterprise 2024, HITCON Training 2023, and NYCU HSNL CTF Training Program, managing 1000+ participants and ensuring smooth execution of complex events.',
+  },
+];
+
+const skillGroups = [
+  {
+    label: 'Software Development',
+    skills: ['C', 'C++', 'Python', 'Docker', 'GDB', 'Git'],
+  },
+  {
+    label: 'Project Management',
+    skills: ['Project Planning & Scheduling', 'Project Budgeting', 'Project Documentation'],
+  },
 ];
 ---
 
-<BaseLayout description="Linux System Software Engineer — background, experience, and skills">
+<BaseLayout description="Software Engineer at SUSE — background, experience, and skills">
   <h1>Richard Lyu</h1>
   <p class="intro">
-    A Linux System Software Engineer at SUSE and upstream contributor for
-    edk2 and the Linux kernel. Interested in Linux hardware enablement with a
-    focus on reliability and security.
+    Software Engineer at SUSE and upstream contributor for edk2 and the Linux
+    kernel. Interested in Linux hardware enablement with a focus on
+    reliability and security.
   </p>
-  <p class="intro">
+  <p class="intro links">
+    <a href="mailto:yisin11012@gmail.com">Email</a>
+    ·
     <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer">GitHub</a>
+    ·
+    <a href="https://www.linkedin.com/in/r1chard-lyu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     ·
     <a href="https://lore.kernel.org/all/?q=richard.lyu" target="_blank" rel="noopener noreferrer">Kernel / edk2 patches</a>
   </p>
@@ -64,9 +97,14 @@ const skills = [
     <ol class="timeline">
       {experience.map((item) => (
         <li>
-          <span class="period">{item.period}</span>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
+          <div class="entry-header">
+            <span class="period">{item.period}</span>
+            <span class="location">{item.location}</span>
+          </div>
+          <h3>{item.title} @ {item.org}</h3>
+          <ul class="bullets">
+            {item.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
         </li>
       ))}
     </ol>
@@ -77,9 +115,27 @@ const skills = [
     <ol class="timeline">
       {education.map((item) => (
         <li>
-          <span class="period">{item.period}</span>
+          <div class="entry-header">
+            <span class="period">{item.period}</span>
+            <span class="location">{item.location}</span>
+          </div>
           <h3>{item.title}</h3>
-          {item.description && <p>{item.description}</p>}
+          <p class="org">{item.org}</p>
+          <ul class="bullets">
+            {item.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Extracurricular</h2>
+    <ol class="timeline">
+      {activities.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
         </li>
       ))}
     </ol>
@@ -87,17 +143,14 @@ const skills = [
 
   <section class="section">
     <h2>Skills</h2>
-    <ul class="skills">
-      {skills.map((skill) => <li>{skill}</li>)}
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:yisin11012@gmail.com">yisin11012@gmail.com</a> ·
-      <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </p>
+    {skillGroups.map((group) => (
+      <div class="skill-group">
+        <p class="skill-label">{group.label}</p>
+        <ul class="skills">
+          {group.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+      </div>
+    ))}
   </section>
 </BaseLayout>
 
@@ -108,6 +161,10 @@ const skills = [
 
   .intro {
     color: var(--color-text-muted);
+  }
+
+  .links {
+    font-size: 0.95rem;
   }
 
   .section {
@@ -135,7 +192,10 @@ const skills = [
     border-bottom: none;
   }
 
-  .timeline .period {
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
     font-size: 0.85rem;
     color: var(--color-text-muted);
   }
@@ -145,9 +205,39 @@ const skills = [
     font-size: 1.05rem;
   }
 
-  .timeline p {
+  .timeline .org {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .bullets {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--color-text-muted);
+  }
+
+  .bullets li {
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline > li > p {
     margin: 0;
     color: var(--color-text-muted);
+  }
+
+  .skill-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin: 0 0 0.5rem;
   }
 
   .skills {
