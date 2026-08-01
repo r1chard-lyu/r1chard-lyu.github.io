@@ -46,18 +46,11 @@ const education = [
   },
 ];
 
-const activities = [
-  {
-    title: 'Technical Speaker',
-    description:
-      'Presented at FOSDEM 2025, SUSE Labs Conference 2025, CYBERSEC 2025, COSCUP 2025, and NTHU Advanced UNIX Programming Fall 2023, delivering technical talks on open source firmware, AMD SEV-SNP security, virtualized memory encryption, and Unix security, educating 300+ attendees.',
-  },
-  {
-    title: 'Community Leadership',
-    description:
-      'Led and coordinated technical programs including HITCON Enterprise 2024, HITCON Training 2023, and NYCU HSNL CTF Training Program, managing 1000+ participants and ensuring smooth execution of complex events.',
-  },
-];
+const talks =
+  'Presented at FOSDEM 2025, SUSE Labs Conference 2025, CYBERSEC 2025, COSCUP 2025, and NTHU Advanced UNIX Programming Fall 2023, delivering technical talks on open source firmware, AMD SEV-SNP security, virtualized memory encryption, and Unix security, educating 300+ attendees.';
+
+const community =
+  'Led and coordinated technical programs including HITCON Enterprise 2024, HITCON Training 2023, and NYCU HSNL CTF Training Program, managing 1000+ participants and ensuring smooth execution of complex events.';
 
 const skillGroups = [
   {
@@ -123,15 +116,13 @@ const skillGroups = [
   </section>
 
   <section class="section">
-    <h2>Extracurricular</h2>
-    <ol class="timeline">
-      {activities.map((item) => (
-        <li>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </li>
-      ))}
-    </ol>
+    <h2>Talks</h2>
+    <p>{talks}</p>
+  </section>
+
+  <section class="section">
+    <h2>Community</h2>
+    <p>{community}</p>
   </section>
 
   <section class="section">
@@ -190,6 +181,11 @@ const skillGroups = [
     margin-bottom: 1rem;
   }
 
+  .section > p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
   .timeline {
     list-style: none;
     padding: 0;
@@ -233,11 +229,6 @@ const skillGroups = [
 
   .bullets li {
     margin-bottom: 0.4rem;
-  }
-
-  .timeline > li > p {
-    margin: 0;
-    color: var(--color-text-muted);
   }
 
   .skill-group {
