@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+
+const projects = (await getCollection('portfolio')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<BaseLayout title="作品集" description="專案作品與側寫">
+  <h1>作品集</h1>
+  {projects.length === 0 ? (
+    <p class="empty">還沒有作品,敬請期待。</p>
+  ) : (
+    <div class="list">
+      {projects.map((project) => (
+        <PortfolioCard
+          href={`/portfolio/${project.id}/`}
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          repoUrl={project.data.repoUrl}
+          demoUrl={project.data.demoUrl}
+        />
+      ))}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .empty {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const featuredProjects = (await getCollection('portfolio', ({ data }) => data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="首頁">
+  <section class="hero">
+    <h1>嗨,我是 Richard Lyu</h1>
+    <p>
+      這裡記錄我的技術筆記、專案作品與工作經歷。歡迎瀏覽
+      <a href="/blog/">部落格</a>、<a href="/portfolio/">作品集</a>,或看看
+      <a href="/about/">關於我</a>。
+    </p>
+  </section>
+
+  {featuredProjects.length > 0 && (
+    <section class="section">
+      <div class="section-header">
+        <h2>精選作品</h2>
+        <a href="/portfolio/">查看全部 →</a>
+      </div>
+      {featuredProjects.map((project) => (
+        <PortfolioCard
+          href={`/portfolio/${project.id}/`}
+          title={project.data.title}
+          description={project.data.description}
+          tags={project.data.tags}
+          repoUrl={project.data.repoUrl}
+          demoUrl={project.data.demoUrl}
+        />
+      ))}
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="section-header">
+        <h2>最新文章</h2>
+        <a href="/blog/">查看全部 →</a>
+      </div>
+      {posts.map((post) => (
+        <PostCard
+          href={`/blog/${post.id}/`}
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.date}
+          tags={post.data.tags}
+        />
+      ))}
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 1rem 0 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    color: var(--color-text-muted);
+  }
+
+  .section {
+    margin-top: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .section-header a {
+    font-size: 0.9rem;
+  }
+</style>

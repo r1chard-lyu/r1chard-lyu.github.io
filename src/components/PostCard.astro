@@ -1,0 +1,79 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  date: Date;
+  tags?: string[];
+}
+
+const { href, title, description, date, tags = [] } = Astro.props;
+const formattedDate = date.toLocaleDateString('zh-TW', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="card">
+  <a class="card-title" href={href}>{title}</a>
+  <time class="card-date" datetime={date.toISOString()}>{formattedDate}</time>
+  <p class="card-desc">{description}</p>
+  {tags.length > 0 && (
+    <ul class="card-tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  )}
+</article>
+
+<style>
+  .card {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .card:last-child {
+    border-bottom: none;
+  }
+
+  .card-title {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .card-title:hover {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .card-date {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .card-desc {
+    margin: 0.5rem 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .card-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0.6rem 0 0;
+  }
+
+  .card-tags li {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    background: var(--color-bg-subtle);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+  }
+</style>
