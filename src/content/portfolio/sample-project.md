@@ -1,21 +1,21 @@
 ---
-title: "範例專案"
-description: "這是一個範例作品項目,說明你可以怎麼描述自己的專案。"
+title: "Sample Project"
+description: "This is a sample portfolio entry showing how you can describe your own projects."
 date: 2026-08-02
-tags: ["範例", "技術棧"]
+tags: ["sample", "tech-stack"]
 repoUrl: "https://github.com/r1chard-lyu"
 featured: true
 ---
 
-## 專案介紹
+## Overview
 
-在這裡描述這個專案要解決的問題、你的角色、使用的技術,以及最終成果或影響。
+Describe the problem this project solves, your role, the technologies used, and the final outcome or impact.
 
-## 主要技術
+## Key Technologies
 
-- 技術一
-- 技術二
+- Technology One
+- Technology Two
 
-## 心得
+## Notes
 
-在這裡分享開發過程中的挑戰或學到的東西。
+Share the challenges you ran into during development or what you learned.

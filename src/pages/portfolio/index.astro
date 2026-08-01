@@ -8,10 +8,10 @@ const projects = (await getCollection('portfolio')).sort(
 );
 ---
 
-<BaseLayout title="作品集" description="專案作品與側寫">
-  <h1>作品集</h1>
+<BaseLayout title="Portfolio" description="Projects and case studies">
+  <h1>Portfolio</h1>
   {projects.length === 0 ? (
-    <p class="empty">還沒有作品,敬請期待。</p>
+    <p class="empty">No projects yet, stay tuned.</p>
   ) : (
     <div class="list">
       {projects.map((project) => (

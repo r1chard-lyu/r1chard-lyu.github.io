@@ -1,16 +1,16 @@
 ---
-title: "第一篇文章:為什麼我開了這個部落格"
-description: "記錄開始寫部落格的動機,以及未來想分享的內容方向。"
+title: "First Post: Why I Started This Blog"
+description: "The motivation behind starting this blog and what I plan to write about."
 date: 2026-08-02
-tags: ["隨筆"]
+tags: ["notes"]
 ---
 
-歡迎來到我的部落格。這裡會記錄我在工作與研究過程中的技術筆記、踩過的坑,以及一些專案作品的整理。
+Welcome to my blog. This is where I'll write down technical notes from work and research, lessons learned the hard way, and write-ups of some of my projects.
 
-## 想寫什麼
+## What I plan to write about
 
-- 系統/韌體相關的技術筆記
-- 專案開發過程中的問題排解紀錄
-- 一些工具或工作流程的心得
+- Systems / firmware technical notes
+- Debugging and troubleshooting logs from project work
+- Thoughts on tools and workflows
 
-之後會持續更新,歡迎關注。
+More to come, stay tuned.

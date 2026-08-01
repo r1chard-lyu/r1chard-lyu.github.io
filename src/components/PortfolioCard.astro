@@ -20,9 +20,9 @@ const { href, title, description, tags = [], repoUrl, demoUrl } = Astro.props;
     </ul>
   )}
   <div class="card-links">
-    {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">原始碼</a>}
+    {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">Source</a>}
     {demoUrl && <a href={demoUrl} target="_blank" rel="noopener noreferrer">Demo</a>}
-    <a href={href}>詳細內容 →</a>
+    <a href={href}>Read more →</a>
   </div>
 </article>
 

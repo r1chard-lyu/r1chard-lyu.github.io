@@ -13,21 +13,22 @@ const featuredProjects = (await getCollection('portfolio', ({ data }) => data.fe
   .slice(0, 3);
 ---
 
-<BaseLayout title="首頁">
+<BaseLayout title="Home">
   <section class="hero">
-    <h1>嗨,我是 Richard Lyu</h1>
+    <h1>Hi, I'm Richard Lyu</h1>
     <p>
-      這裡記錄我的技術筆記、專案作品與工作經歷。歡迎瀏覽
-      <a href="/blog/">部落格</a>、<a href="/portfolio/">作品集</a>,或看看
-      <a href="/about/">關於我</a>。
+      This is where I write technical notes, share project work, and track my
+      career. Browse the <a href="/blog/">blog</a>,
+      <a href="/portfolio/">portfolio</a>, or read more
+      <a href="/about/">about me</a>.
     </p>
   </section>
 
   {featuredProjects.length > 0 && (
     <section class="section">
       <div class="section-header">
-        <h2>精選作品</h2>
-        <a href="/portfolio/">查看全部 →</a>
+        <h2>Featured Projects</h2>
+        <a href="/portfolio/">View all →</a>
       </div>
       {featuredProjects.map((project) => (
         <PortfolioCard
@@ -45,8 +46,8 @@ const featuredProjects = (await getCollection('portfolio', ({ data }) => data.fe
   {posts.length > 0 && (
     <section class="section">
       <div class="section-header">
-        <h2>最新文章</h2>
-        <a href="/blog/">查看全部 →</a>
+        <h2>Latest Posts</h2>
+        <a href="/blog/">View all →</a>
       </div>
       {posts.map((post) => (
         <PostCard
