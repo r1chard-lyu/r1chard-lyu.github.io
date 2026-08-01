@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 
 const experience = [
   {
@@ -82,15 +83,12 @@ const skillGroups = [
     kernel. Interested in Linux hardware enablement with a focus on
     reliability and security.
   </p>
-  <p class="intro links">
-    <a href="mailto:yisin11012@gmail.com">Email</a>
-    ·
-    <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer">GitHub</a>
-    ·
-    <a href="https://www.linkedin.com/in/r1chard-lyu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    ·
-    <a href="https://lore.kernel.org/all/?q=richard.lyu" target="_blank" rel="noopener noreferrer">Kernel / edk2 patches</a>
-  </p>
+  <div class="links">
+    <a href="mailto:yisin11012@gmail.com"><Icon name="email" /> Email</a>
+    <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
+    <a href="https://www.linkedin.com/in/r1chard-lyu/" target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+    <a href="https://lore.kernel.org/all/?q=richard.lyu" target="_blank" rel="noopener noreferrer"><Icon name="patches" /> Kernel / edk2 patches</a>
+  </div>
 
   <section class="section">
     <h2>Experience</h2>
@@ -164,7 +162,28 @@ const skillGroups = [
   }
 
   .links {
-    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+  }
+
+  .links a:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    text-decoration: none;
   }
 
   .section {
