@@ -3,24 +3,60 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const experience = [
   {
-    period: '2020 - Present',
-    title: 'Job Title @ Company Name',
-    description: 'Describe your role and main contributions here, e.g. projects you owned, problems you solved, and the impact you made.',
+    period: 'Jul 2024 – Present · Taipei, Taiwan (Remote)',
+    title: 'Linux System Software Engineer @ SUSE',
+    description:
+      'Work on Linux hardware and virtual machine enablement across UEFI firmware, firmware updates, Linux kernel development, Secure Boot, and confidential computing.',
   },
   {
-    period: '2018 - 2020',
-    title: 'Job Title @ Company Name',
-    description: 'Describe your role and main contributions here.',
+    period: 'Mar 2023 – Present · Freelance',
+    title: 'Volunteer Staff @ Hacks In Taiwan Conference (HITCON)',
+    description:
+      'General Coordinator for HITCON Training 2023; Deputy General Coordinator for HITCON Enterprise 2024.',
+  },
+  {
+    period: 'Jul 2023 – Aug 2023 · Internship',
+    title: 'Software Security Engineer @ TSMC',
+    description: 'Worked on DevSecOps and software security.',
   },
 ];
 
-const skills = ['Skill One', 'Skill Two', 'Skill Three', 'Skill Four'];
+const education = [
+  {
+    period: 'Sep 2022 – Jun 2024',
+    title: 'M.S., Computer Science (Cybersecurity) — National Chiao Tung University',
+    description:
+      'High Speed Network Lab, GPA 4.1/4.3. Published "Evolving ML-based intrusion detection: Cyber threat intelligence for dynamic model updates" in IEEE Transactions on Machine Learning in Communications and Networking. Program Coordinator for the CTF Training Program. Honor Student Award (Fall 2023) and Academic Achievement Award (Spring 2024). Invited speaker, NTHU Advanced UNIX Programming (Fall 2023).',
+  },
+  {
+    period: 'Sep 2017 – Jun 2020',
+    title: 'B.S., Mathematics — Fu Jen Catholic University',
+  },
+];
+
+const skills = [
+  'C',
+  'C++',
+  'Linux Kernel',
+  'UEFI / edk2',
+  'Secure Boot',
+  'DevSecOps',
+  'Project Management',
+  'Machine Learning',
+];
 ---
 
 <BaseLayout title="About" description="Background, experience, and skills">
   <h1>About</h1>
   <p class="intro">
-    Write a short introduction here — your area of expertise, the technical topics you focus on, and what this blog is about.
+    A Linux System Software Engineer at SUSE and upstream contributor for
+    edk2 and the Linux kernel. Interested in Linux hardware enablement with a
+    focus on reliability and security.
+  </p>
+  <p class="intro">
+    <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer">GitHub</a>
+    ·
+    <a href="https://lore.kernel.org/all/?q=richard.lyu" target="_blank" rel="noopener noreferrer">Kernel / edk2 patches</a>
   </p>
 
   <section class="section">
@@ -37,6 +73,19 @@ const skills = ['Skill One', 'Skill Two', 'Skill Three', 'Skill Four'];
   </section>
 
   <section class="section">
+    <h2>Education</h2>
+    <ol class="timeline">
+      {education.map((item) => (
+        <li>
+          <span class="period">{item.period}</span>
+          <h3>{item.title}</h3>
+          {item.description && <p>{item.description}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section">
     <h2>Skills</h2>
     <ul class="skills">
       {skills.map((skill) => <li>{skill}</li>)}
@@ -46,7 +95,7 @@ const skills = ['Skill One', 'Skill Two', 'Skill Three', 'Skill Four'];
   <section class="section">
     <h2>Contact</h2>
     <p>
-      <a href="mailto:you@example.com">you@example.com</a> ·
+      <a href="mailto:yisin11012@gmail.com">yisin11012@gmail.com</a> ·
       <a href="https://github.com/r1chard-lyu" target="_blank" rel="noopener noreferrer">GitHub</a>
     </p>
   </section>
